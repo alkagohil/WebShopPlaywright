@@ -24,10 +24,20 @@ export default defineConfig({
   //workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
  
-    reporter: [
-   ['html', { outputFolder: 'HTMLReport', open: 'never' }],
-   ['allure-playwright'],
-  ],
+ reporter: [
+    // Playwright HTML Report
+    ['html', {
+        outputFolder: 'playwright-report',
+        open: 'never'
+    }],
+
+    // Allure Report
+    ['allure-playwright', {
+        resultsDir: 'allure-results',
+        detail: true,
+        suiteTitle: true
+    }]
+],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
   video: {
